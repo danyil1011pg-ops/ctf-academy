@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CTF Academy — обучение кибербезопасности</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a class="logo" href="#home"><span class="mark">◆</span>CTF<span class="accent">Academy</span></a>
+    <div class="nav-links">
+      <a href="#home" class="nav-link active">Главная</a>
+      <a href="#getting-started" class="nav-link">Getting Started</a>
+      <a href="#lessons" class="nav-link">Уроки</a>
+      <a href="#levels" class="nav-link">CTF Уровни</a>
+      <a href="#labs" class="nav-link">Мои лабы</a>
+      <a href="#progress" class="nav-link">Прогресс</a>
+    </div>
+    <div class="nav-status">
+      <div class="chip">⚡ <span id="navScore">0</span> XP</div>
+      <div class="chip">🏁 <span id="navFlags">0</span> флагов</div>
+    </div>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <span class="badge">ОБРАЗОВАТЕЛЬНЫЙ ПРОЕКТ</span>
+    <h1>Изучи кибербезопасность<br><span class="gradient">на практике.</span></h1>
+    <p class="lead">
+      Интерактивные уроки по IDOR, SQLi, XSS, CSRF, SSRF, JWT, XXE и многим другим уязвимостям.
+      Каждое задание — отдельный изолированный стенд со своей уникальной ссылкой и флагом.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#getting-started">Начать с Getting Started</a>
+      <a class="btn ghost" href="#lessons">Перейти к урокам</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="number" id="statCourses">6</span><span>курсов</span></div>
+      <div class="stat"><span class="number" id="statLessons">0</span><span>уроков</span></div>
+      <div class="stat"><span class="number" id="statLevels">60</span><span>CTF уровней</span></div>
+      <div class="stat"><span class="number" id="statFlags">0</span><span>флагов</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Getting Started -->
+<section id="getting-started" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Getting Started</h2>
+      <p>Первые шаги в мире кибербезопасности — от основ HTTP до первых флагов.</p>
+    </div>
+    <div class="card-grid" id="gettingStartedGrid">
+      <!-- Заполняется JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Lessons -->
+<section id="lessons" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Уроки</h2>
+      <p>Теория + практика. Каждый урок содержит подробное объяснение и интерактивное задание.</p>
+    </div>
+    <div class="filters" style="margin-bottom: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+      <button class="filter-chip active" data-filter="all">Все</button>
+      <button class="filter-chip" data-filter="web">Web</button>
+      <button class="filter-chip" data-filter="crypto">Криптография</button>
+      <button class="filter-chip" data-filter="forensics">Форензика</button>
+      <button class="filter-chip" data-filter="osint">OSINT</button>
+      <button class="filter-chip" data-filter="pwn">Pwn / Reversing</button>
+    </div>
+    <div class="card-grid" id="lessonGrid">
+      <!-- Заполняется JS -->
+    </div>
+  </div>
+</section>
+
+<!-- CTF Levels -->
+<section id="levels" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>CTF Уровни 1–60</h2>
+      <p>Процедурно сгенерированные задания разной сложности. Выбери лёгкий, средний или сложный уровень.</p>
+    </div>
+    <div class="controls-row" style="margin-bottom: 2rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+      <label class="ctrl-label">Сложность:</label>
+      <select id="diffFilter" class="ctrl-select">
+        <option value="all">Любая</option>
+        <option value="easy">Лёгкий</option>
+        <option value="medium">Средний</option>
+        <option value="hard">Сложный</option>
+      </select>
+      <label class="ctrl-label">Режим:</label>
+      <select id="modeFilter" class="ctrl-select">
+        <option value="all">По порядку</option>
+        <option value="random">Случайный</option>
+      </select>
+    </div>
+    <div class="card-grid" id="levelGrid">
+      <!-- Заполняется JS -->
+    </div>
+  </div>
+</section>
+
+<!-- My Labs -->
+<section id="labs" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Мои запущенные лабы</h2>
+      <p>Каждая лаба — отдельный изолированный стенд со своей уникальной ссылкой. Поделись ею с кем угодно.</p>
+    </div>
+    <div class="labs-list" id="labsList"></div>
+    <p id="labsEmpty" style="color: var(--muted); font-size: 0.95rem; margin-top: 1rem; font-style: italic;" hidden>
+      Пока нет запущенных экземпляров. Нажми «Запустить лабу» на любой карточке.
+    </p>
+  </div>
+</section>
+
+<!-- Progress -->
+<section id="progress" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Прогресс</h2>
+      <p>Экспортируй и импортируй результаты в файл JSON. Данные хранятся в браузере.</p>
+    </div>
+    <div class="progress-stats">
+      <div class="p-card"><div class="p-value" id="pXP">0</div><div class="p-label">XP</div></div>
+      <div class="p-card"><div class="p-value" id="pLevel">Ур. 1</div><div class="p-label">Уровень навыка</div></div>
+      <div class="p-card"><div class="p-value" id="pLessons">0</div><div class="p-label">Уроков пройдено</div></div>
+      <div class="p-card"><div class="p-value" id="pLevels">0</div><div class="p-label">CTF уровней</div></div>
+      <div class="p-card"><div class="p-value" id="pFlags">0</div><div class="p-label">Флагов найдено</div></div>
+    </div>
+    <div class="progress-actions" style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+      <button class="btn primary" id="btnExport">Экспорт прогресса</button>
+      <button class="btn ghost" id="btnImport">Импорт прогресса</button>
+      <input type="file" id="importFile" accept=".json" hidden>
+      <button class="btn danger" id="btnReset">Сбросить всё</button>
+    </div>
+    <div class="progress-list" id="progressList" style="margin-top: 2rem;"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <span>CTF Academy — образовательный проект.</span>
+      <span class="footer-note">Используй знания только на системах, которым ты владеешь или имеешь на них разрешение.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Modals -->
+<!-- Lesson modal -->
+<div class="modal-backdrop" id="lessonModal" hidden>
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <span class="modal-kicker" id="lKicker"></span>
+        <h3 id="lTitle"></h3>
+      </div>
+      <button class="modal-close" id="lClose" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-body" id="lBody"></div>
+    <div class="modal-footer" id="lFoot"></div>
+  </div>
+</div>
+
+<!-- Level modal -->
+<div class="modal-backdrop" id="levelModal" hidden>
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <span class="modal-kicker" id="lvKicker"></span>
+        <h3 id="lvTitle"></h3>
+      </div>
+      <button class="modal-close" id="lvClose" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-body" id="lvBody"></div>
+    <div class="modal-footer" id="lvFoot"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
